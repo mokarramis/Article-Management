@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\BotController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,4 +21,10 @@ Route::group(['prefix' => 'article'], function(){
     Route::delete('delete/{article}', [ArticleController::class, 'delete']);
     Route::post('attach', [ArticleController::class, 'attach']);
     Route::get('publish/{article}', [ArticleController::class, 'changeStatusToPublish']);
+});
+
+Route::group(['prefix' => 'telegram'], function(){
+    Route::get('/', [BotController::class, 'setWebhook']);
+    Route::post('/', [BotController::class, 'getData']);
+    Route::get('/send-message', [BotController::class, 'sendMessage']);
 });

@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'telegram' => [
+        'ngrok_token' => env('NGROK_AUTHTOKEN'),
+        'webhook_url' => env('TELEGRAM_WEBHOOK_URL'),
+        'token'       => env('TELEGRAM_TOKEN')
+    ]
 ];

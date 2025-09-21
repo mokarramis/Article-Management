@@ -87,6 +87,21 @@ services:
             RABBITMQ_DEFAULT_PASS: '${RABBITMQ_PASSWORD}'
         networks:
             - sail
+    ngrok:
+        image: ngrok/ngrok:latest
+        container_name: ngrok
+        depends_on:
+            - laravel.test
+        command: >
+            http laravel.test:80
+            --log=stdout
+        environment:
+            NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+        ports:
+            - "4040:4040"
+        networks:
+            - sail
+
 networks:
     sail:
         driver: bridge

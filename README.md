@@ -18,6 +18,10 @@ Article Management
 4. Attach an article to multiple categories using an array of category_ids
 5. A simple Realtime notification to show every published artciles in a blade file
 
+A simple Telegram Bot
+
+a simple bot which can show lists of published articles
+
 ## Running the Project
 Requirements
 
@@ -38,3 +42,5 @@ Run the migrations:
 (Optional) Seed the database with a sample user:
 
 ./vendor/bin/sail artisan db:seed
+
+for using telegram bot, first call set-webhook route and then start your bot with /start command then you can see all articles by writing articles command
